@@ -1,0 +1,27 @@
+{
+  "card_type": {
+    "amex": 0,
+    "discover": 1,
+    "mastercard": 2,
+    "other": 3,
+    "visa": 4
+  },
+  "avs_status": {
+    "match": 0,
+    "mismatch": 1,
+    "partial": 2,
+    "unavailable": 3
+  },
+  "cvc_status": {
+    "match": 0,
+    "mismatch": 1,
+    "not_provided": 2,
+    "unavailable": 3
+  },
+  "fp_proxy_type": {
+    "datacenter": 0,
+    "mobile": 1,
+    "none": 2,
+    "residential": 3
+  }
+}

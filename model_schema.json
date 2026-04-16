@@ -1,0 +1,420 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Fraud Scoring Model \u2014 Input Schema",
+  "description": "57-feature input for the LightGBM fraud scoring model. All fields are required. Categorical fields must be label-encoded using the mappings in label_encoders.json before inference.",
+  "type": "object",
+  "required": [
+    "amount",
+    "hour_of_day",
+    "day_of_week",
+    "is_prepaid",
+    "is_commercial",
+    "provider_risk_score",
+    "card_type",
+    "avs_status",
+    "cvc_status",
+    "fp_bot",
+    "fp_emulator",
+    "fp_rooted",
+    "fp_tampering",
+    "fp_suspect_score",
+    "fp_incognito",
+    "fp_high_activity",
+    "fp_anti_detect",
+    "fp_dev_tools",
+    "fp_location_spoofing",
+    "fp_mitm",
+    "fp_frida",
+    "fp_cloned_app",
+    "fp_virtual_machine",
+    "fp_vpn",
+    "fp_vpn_confidence",
+    "fp_vpn_tz_mismatch",
+    "fp_vpn_os_mismatch",
+    "fp_public_vpn",
+    "fp_proxy",
+    "fp_proxy_type",
+    "fp_tor",
+    "fp_datacenter",
+    "fp_ip_blocklisted",
+    "sender_total_txns",
+    "sender_total_captured",
+    "sender_total_declined",
+    "sender_total_challenged",
+    "sender_card_count",
+    "card_declines_24h",
+    "ip_declines_7d",
+    "ip_captures_7d",
+    "ip_cards_24h",
+    "visitor_cards_total",
+    "visitor_names_total",
+    "visitor_declines_total",
+    "visitor_captures_total",
+    "name_cards_total",
+    "name_visitors_total",
+    "name_declines_total",
+    "name_captures_total",
+    "is_agent_device",
+    "sender_capture_ratio",
+    "sender_days_active",
+    "ip_decline_rate_7d",
+    "amount_log"
+  ],
+  "properties": {
+    "amount": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 25000,
+      "description": "Transaction amount in USD"
+    },
+    "hour_of_day": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 23,
+      "description": "Hour of transaction (0-23)"
+    },
+    "day_of_week": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6,
+      "description": "Day of week (0=Mon, 6=Sun)"
+    },
+    "is_prepaid": {
+      "type": "integer",
+      "enum": [
+        0,
+        1
+      ],
+      "description": "Card is prepaid"
+    },
+    "is_commercial": {
+      "type": "integer",
+      "enum": [
+        0,
+        1
+      ],
+      "description": "Card is commercial/corporate"
+    },
+    "provider_risk_score": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Payment provider's risk score"
+    },
+    "card_type": {
+      "type": "integer",
+      "description": "Card network \u2014 encode using label_encoders.json",
+      "encoding_note": "Raw values: ['visa', 'mastercard', 'amex', 'discover', 'other']"
+    },
+    "avs_status": {
+      "type": "integer",
+      "description": "Address verification result \u2014 encode using label_encoders.json",
+      "encoding_note": "Raw values: ['match', 'partial', 'mismatch', 'unavailable']"
+    },
+    "cvc_status": {
+      "type": "integer",
+      "description": "CVC verification result \u2014 encode using label_encoders.json",
+      "encoding_note": "Raw values: ['match', 'mismatch', 'not_provided', 'unavailable']"
+    },
+    "fp_bot": {
+      "type": "integer",
+      "enum": [
+        0,
+        1
+      ],
+      "description": "Bot detected"
+    },
+    "fp_emulator": {
+      "type": "integer",
+      "enum": [
+        0,
+        1
+      ],
+      "description": "Emulator detected"
+    },
+    "fp_rooted": {
+      "type": "integer",
+      "enum": [
+        0,
+        1
+      ],
+      "description": "Rooted/jailbroken device"
+    },
+    "fp_tampering": {
+      "type": "integer",
+      "enum": [
+        0,
+        1
+      ],
+      "description": "Tampering detected"
+    },
+    "fp_suspect_score": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Fingerprint suspicion score"
+    },
+    "fp_incognito": {
+      "type": "integer",
+      "enum": [
+        0,
+        1
+      ],
+      "description": "Incognito/private browsing"
+    },
+    "fp_high_activity": {
+      "type": "integer",
+      "enum": [
+        0,
+        1
+      ],
+      "description": "Unusually high activity from device"
+    },
+    "fp_anti_detect": {
+      "type": "integer",
+      "enum": [
+        0,
+        1
+      ],
+      "description": "Anti-detection browser"
+    },
+    "fp_dev_tools": {
+      "type": "integer",
+      "enum": [
+        0,
+        1
+      ],
+      "description": "Dev tools open"
+    },
+    "fp_location_spoofing": {
+      "type": "integer",
+      "enum": [
+        0,
+        1
+      ],
+      "description": "GPS/location spoofing"
+    },
+    "fp_mitm": {
+      "type": "integer",
+      "enum": [
+        0,
+        1
+      ],
+      "description": "Man-in-the-middle detected"
+    },
+    "fp_frida": {
+      "type": "integer",
+      "enum": [
+        0,
+        1
+      ],
+      "description": "Frida framework detected"
+    },
+    "fp_cloned_app": {
+      "type": "integer",
+      "enum": [
+        0,
+        1
+      ],
+      "description": "Cloned application"
+    },
+    "fp_virtual_machine": {
+      "type": "integer",
+      "enum": [
+        0,
+        1
+      ],
+      "description": "Running in VM"
+    },
+    "fp_vpn": {
+      "type": "integer",
+      "enum": [
+        0,
+        1
+      ],
+      "description": "VPN detected"
+    },
+    "fp_vpn_confidence": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "VPN detection confidence (0-1)"
+    },
+    "fp_vpn_tz_mismatch": {
+      "type": "integer",
+      "enum": [
+        0,
+        1
+      ],
+      "description": "VPN timezone mismatch"
+    },
+    "fp_vpn_os_mismatch": {
+      "type": "integer",
+      "enum": [
+        0,
+        1
+      ],
+      "description": "VPN OS mismatch"
+    },
+    "fp_public_vpn": {
+      "type": "integer",
+      "enum": [
+        0,
+        1
+      ],
+      "description": "Public/free VPN service"
+    },
+    "fp_proxy": {
+      "type": "integer",
+      "enum": [
+        0,
+        1
+      ],
+      "description": "Proxy detected"
+    },
+    "fp_proxy_type": {
+      "type": "integer",
+      "description": "Proxy type detected \u2014 encode using label_encoders.json",
+      "encoding_note": "Raw values: ['none', 'residential', 'datacenter', 'mobile']"
+    },
+    "fp_tor": {
+      "type": "integer",
+      "enum": [
+        0,
+        1
+      ],
+      "description": "Tor exit node"
+    },
+    "fp_datacenter": {
+      "type": "integer",
+      "enum": [
+        0,
+        1
+      ],
+      "description": "Datacenter IP"
+    },
+    "fp_ip_blocklisted": {
+      "type": "integer",
+      "enum": [
+        0,
+        1
+      ],
+      "description": "IP on blocklist"
+    },
+    "sender_total_txns": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Total transactions by this sender"
+    },
+    "sender_total_captured": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Total captured (successful) transactions"
+    },
+    "sender_total_declined": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Total declined transactions"
+    },
+    "sender_total_challenged": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Total challenged (3DS) transactions"
+    },
+    "sender_card_count": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Number of distinct cards used"
+    },
+    "card_declines_24h": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Card declines in last 24 hours"
+    },
+    "ip_declines_7d": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "IP address declines in last 7 days"
+    },
+    "ip_captures_7d": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "IP address captures in last 7 days"
+    },
+    "ip_cards_24h": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Distinct cards from this IP in 24h"
+    },
+    "visitor_cards_total": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Total cards seen from this visitor"
+    },
+    "visitor_names_total": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Total distinct names from this visitor"
+    },
+    "visitor_declines_total": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Total declines from this visitor"
+    },
+    "visitor_captures_total": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Total captures from this visitor"
+    },
+    "name_cards_total": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Total cards associated with this name"
+    },
+    "name_visitors_total": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Total visitor IDs for this name"
+    },
+    "name_declines_total": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Total declines for this name"
+    },
+    "name_captures_total": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Total captures for this name"
+    },
+    "is_agent_device": {
+      "type": "integer",
+      "enum": [
+        0,
+        1
+      ],
+      "description": "Known agent/employee device"
+    },
+    "sender_capture_ratio": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "sender_total_captured / sender_total_txns"
+    },
+    "sender_days_active": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Days since first transaction"
+    },
+    "ip_decline_rate_7d": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "ip_declines_7d / (ip_declines_7d + ip_captures_7d)"
+    },
+    "amount_log": {
+      "type": "number",
+      "minimum": 0.0,
+      "description": "log1p(amount) \u2014 precomputed"
+    }
+  }
+}
